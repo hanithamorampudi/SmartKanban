@@ -1,0 +1,137 @@
+.workspace-container {
+    min-height: 100vh;
+    height: 100vh;
+    margin: 0;
+    padding: 34px 42px;
+    display: flex;
+    gap: 38px;
+    background: #f7f8fb;
+    font-family: "Poppins", sans-serif;
+
+    /* ================= SIDEBAR ================= */
+
+    .side-bar {
+        width: 220px;
+        min-width: 220px;
+        margin: 0;
+        padding: 8px;
+        border: 1px solid #e5e9ef;
+        border-radius: 12px;
+        background: #ffffff;
+        color: #52627a;
+        font-weight: 500;
+        cursor: pointer;
+        align-self: flex-start;
+
+        > * {
+            width: 100%;
+            margin-bottom: 3px;
+            padding: 11px 13px;
+            border-radius: 7px;
+            color: #52627a;
+            font-size: 13px;
+            transition: all 0.18s ease;
+
+            &.active {
+                background: #eef1ff;
+                color: #4c6fff;
+                font-weight: 600;
+            }
+
+            &:hover {
+                background: #f3f5f8;
+                color: #344563;
+            }
+
+            &:last-child {
+                margin-bottom: 0;
+            }
+        }
+    }
+
+    /* ================= BOARDS AREA ================= */
+
+    .boards-wrapper {
+        width: 100%;
+        max-width: 1120px;
+        min-width: 288px;
+        padding-bottom: 50px;
+
+        > *:not(:last-child) {
+            margin-bottom: 42px;
+        }
+    }
+
+    /* ================= SECTION TITLE ================= */
+
+    .preview-title {
+        display: flex;
+        align-items: center;
+        margin: 0 0 16px 2px;
+        color: #172b4d;
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 1.4;
+
+        > *:first-child {
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-inline-end: 10px;
+            border-radius: 7px;
+            background: #eef1ff;
+            color: #4c6fff;
+            font-size: 14px;
+        }
+
+        svg {
+            width: 18px;
+            height: 18px;
+        }
+    }
+
+    @include for-wide-layout {
+        padding: 34px 52px;
+        gap: 44px;
+    }
+}
+
+
+/* ================= MOBILE ================= */
+
+@media screen and (max-width: 760px) {
+
+    .workspace-container {
+        height: auto;
+        min-height: 100vh;
+        padding: 24px 16px;
+
+        .side-bar {
+            display: none;
+        }
+
+        .boards-wrapper {
+            width: 100%;
+        }
+
+        .preview-title {
+            margin-bottom: 13px;
+        }
+    }
+}
+
+
+/* ================= SMALL MOBILE ================= */
+
+@media screen and (max-width: 480px) {
+
+    .workspace-container {
+        padding: 20px 12px;
+
+        .boards-wrapper {
+            min-width: 0;
+        }
+    }
+}

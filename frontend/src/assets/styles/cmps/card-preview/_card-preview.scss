@@ -1,0 +1,159 @@
+.card-preview-container {
+    position: relative;
+
+    @include for-wide-layout {
+        &:hover {
+            .card-preview {
+                transform: translateY(-1px);
+                box-shadow: 0 3px 8px rgba(9, 30, 66, 0.18);
+            }
+
+            .card-preview-edit-btn {
+                background-color: rgba(244, 245, 247, 0.9);
+                opacity: 1;
+            }
+        }
+    }
+
+    .card-preview-header {
+        height: 32px;
+        border-top-left-radius: 8px;
+        border-top-right-radius: 8px;
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-position: center center;
+    }
+
+    .card-preview-edit-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: absolute;
+        opacity: 0;
+
+        border-radius: 7px;
+        width: 28px;
+        height: 28px;
+        z-index: 1;
+        top: 3px;
+        right: 3px;
+
+        svg {
+            color: $clr3;
+            height: 16px;
+            width: 16px;
+            line-height: 16px;
+        }
+
+        &:hover {
+            svg {
+                color: $clr4;
+            }
+
+            background-color: #ebecf0;
+        }
+    }
+
+    .card-preview {
+        background-color: #ffffff;
+        border-radius: 8px;
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-position: center center;
+        cursor: pointer;
+        display: block;
+        margin-bottom: 8px;
+        max-width: 300px;
+        min-height: 20px;
+        position: relative;
+        text-decoration: none;
+        z-index: 0;
+
+        overflow: hidden;
+        padding: rem(8px) rem(10px) rem(5px);
+
+        box-shadow: 0 1px 2px rgba(9, 30, 66, 0.15);
+
+        transition:
+            transform 0.15s ease,
+            box-shadow 0.15s ease;
+
+        &.cover-full {
+            font-size: 16px;
+            line-height: 20px;
+            font-weight: 500;
+            display: flex;
+            align-items: flex-end;
+        }
+
+        .card-preview-labels {
+            display: flex;
+            flex-wrap: wrap;
+            margin-bottom: 4px;
+
+            > *:not(:last-child) {
+                margin-inline-end: 4px;
+            }
+        }
+
+        .card-preview-name {
+            word-break: break-word;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: flex-end;
+            color: #172b4d;
+            font-size: 14px;
+            line-height: 20px;
+        }
+
+        .card-preview-input {
+            transition: height 1s;
+            display: block;
+            min-height: 90px;
+            margin-bottom: 5px;
+            outline: none;
+            border: none;
+            resize: none;
+            width: 100%;
+            word-break: break-word;
+        }
+
+        .card-preview-bagdes {
+            display: flex;
+            flex-wrap: wrap;
+
+            .card-preview-icons {
+                display: flex;
+                align-items: center;
+                flex-wrap: wrap;
+
+                > * {
+                    margin-bottom: 6px;
+                }
+
+                > *:not(:last-child) {
+                    margin-inline-end: 6px;
+                }
+
+                svg {
+                    display: flex;
+                    justify-content: center;
+                    color: #6b778c;
+                    width: 16px;
+                    height: 16px;
+                }
+            }
+
+            .card-preview-members {
+                display: flex;
+                flex: 1;
+                justify-content: flex-end;
+                margin-bottom: 4px;
+
+                > *:not(:last-child) {
+                    margin-right: 4px;
+                }
+            }
+        }
+    }
+}

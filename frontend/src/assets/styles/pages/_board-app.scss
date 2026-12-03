@@ -1,0 +1,683 @@
+/* =========================================================
+   SMARTKANBAN — BOARD WORKSPACE
+   ========================================================= */
+
+.board-app {
+    height: calc(100vh - 40px);
+    width: 100%;
+    padding: 0;
+    background: #f7f8fa;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* =========================================================
+   PROJECT NAVIGATION STRIP
+   ========================================================= */
+
+.smartkanban-board-strip {
+    width: 100%;
+    min-height: 58px;
+    padding: 0 20px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
+    flex-shrink: 0;
+}
+
+.smartkanban-board-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.smartkanban-project-label {
+    font-size: 10px;
+    line-height: 16px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+    color: #98a2b3;
+}
+
+.smartkanban-project-name {
+    font-size: 13px;
+    line-height: 20px;
+    font-weight: 600;
+    color: #344054;
+    white-space: nowrap;
+}
+
+.smartkanban-board-tabs {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.smartkanban-tab {
+    position: relative;
+    height: 58px;
+    padding: 0 13px;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    color: #667085;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.smartkanban-tab:hover {
+    color: #344054;
+    background: #f8f9fb;
+}
+
+.smartkanban-tab.active {
+    color: #172b4d;
+    font-weight: 700;
+}
+
+.smartkanban-tab.active::after {
+    content: '';
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 0;
+    height: 2px;
+    background: #172b4d;
+    border-radius: 2px 2px 0 0;
+}
+
+
+/* =========================================================
+   BOARD TOOLBAR
+   ========================================================= */
+
+.smartkanban-toolbar {
+    width: 100%;
+    min-height: 48px;
+    padding: 7px 20px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
+    flex-shrink: 0;
+}
+
+.smartkanban-toolbar-left,
+.smartkanban-toolbar-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.smartkanban-toolbar-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #344054;
+}
+
+.smartkanban-toolbar-muted {
+    font-size: 11px;
+    color: #98a2b3;
+}
+
+
+/* =========================================================
+   TOOLBAR STATISTICS
+   ========================================================= */
+
+.smartkanban-stat {
+    min-width: 72px;
+    padding: 3px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border-left: 1px solid #eaecf0;
+}
+
+.smartkanban-stat-value {
+    font-size: 13px;
+    line-height: 18px;
+    font-weight: 700;
+    color: #344054;
+}
+
+.smartkanban-stat-label {
+    font-size: 11px;
+    line-height: 16px;
+    font-weight: 500;
+    color: #98a2b3;
+}
+
+.smartkanban-stat.risk .smartkanban-stat-value {
+    color: #b54708;
+}
+
+
+/* =========================================================
+   KANBAN COLUMNS AREA
+   ========================================================= */
+
+.card-list-container {
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: flex-start !important;
+    gap: 14px;
+    margin: 0;
+    padding: 18px 20px 24px;
+    box-sizing: border-box;
+    overflow-x: auto !important;
+    overflow-y: auto !important;
+    white-space: normal;
+    scrollbar-width: thin;
+    scrollbar-color: #cfd4dc transparent;
+}
+
+.card-list-container::-webkit-scrollbar {
+    height: 8px;
+    width: 7px;
+}
+
+.card-list-container::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.card-list-container::-webkit-scrollbar-thumb {
+    background: #d1d5db;
+    border-radius: 10px;
+}
+
+.card-list-container::-webkit-scrollbar-thumb:hover {
+    background: #b8bec8;
+}
+
+.card-list-container > .card-list-wrapper:last-child {
+    flex-shrink: 0;
+}
+
+
+/* =========================================================
+   SMARTKANBAN — OVERVIEW PAGE
+   ========================================================= */
+
+.smartkanban-overview {
+    flex: 1 1 auto;
+    width: 100%;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 26px 28px 36px;
+    box-sizing: border-box;
+    background: #f7f8fa;
+}
+
+
+/* =========================================================
+   OVERVIEW HEADING
+   ========================================================= */
+
+.smartkanban-overview-heading {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto 22px;
+}
+
+.smartkanban-overview-heading h2 {
+    margin: 0 0 5px;
+    color: #172b4d;
+    font-size: 21px;
+    line-height: 29px;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+}
+
+.smartkanban-overview-heading p {
+    margin: 0;
+    color: #667085;
+    font-size: 12px;
+    line-height: 19px;
+}
+
+
+/* =========================================================
+   OVERVIEW SUMMARY CARDS
+   ========================================================= */
+
+.smartkanban-overview-grid {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto 18px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.smartkanban-overview-card {
+    min-height: 116px;
+    padding: 17px 18px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: #ffffff;
+    border: 1px solid #e4e7ec;
+    border-radius: 10px;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.03);
+}
+
+.smartkanban-overview-card-label {
+    color: #667085;
+    font-size: 11px;
+    line-height: 17px;
+    font-weight: 600;
+}
+
+.smartkanban-overview-card strong {
+    margin-top: 7px;
+    color: #172b4d;
+    font-size: 25px;
+    line-height: 30px;
+    font-weight: 700;
+}
+
+.smartkanban-overview-card-note {
+    margin-top: 4px;
+    color: #98a2b3;
+    font-size: 10px;
+    line-height: 15px;
+}
+
+.smartkanban-overview-card.risk {
+    border-color: #f0e0c7;
+    background: #fffdf9;
+}
+
+.smartkanban-overview-card.risk strong {
+    color: #b54708;
+}
+
+
+/* =========================================================
+   OVERVIEW MAIN PANELS
+   ========================================================= */
+
+.smartkanban-overview-panels {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto 18px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 14px;
+}
+
+.smartkanban-overview-panel {
+    min-height: 175px;
+    padding: 19px 20px;
+    box-sizing: border-box;
+    background: #ffffff;
+    border: 1px solid #e4e7ec;
+    border-radius: 10px;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.03);
+}
+
+
+/* =========================================================
+   PANEL HEADING
+   ========================================================= */
+
+.smartkanban-panel-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.smartkanban-panel-heading h3 {
+    margin: 0 0 4px;
+    color: #344054;
+    font-size: 13px;
+    line-height: 19px;
+    font-weight: 700;
+}
+
+.smartkanban-panel-heading span {
+    display: block;
+    color: #98a2b3;
+    font-size: 10px;
+    line-height: 16px;
+}
+
+.smartkanban-panel-heading > strong {
+    color: #172b4d;
+    font-size: 19px;
+    line-height: 25px;
+    font-weight: 700;
+}
+
+.smartkanban-panel-heading > strong.risk-value {
+    color: #b54708;
+}
+
+
+/* =========================================================
+   PROJECT PROGRESS
+   ========================================================= */
+
+.smartkanban-progress-track {
+    width: 100%;
+    height: 8px;
+    margin-top: 29px;
+    overflow: hidden;
+    background: #eaecf0;
+    border-radius: 10px;
+}
+
+.smartkanban-progress-fill {
+    height: 100%;
+    min-width: 0;
+    background: #344054;
+    border-radius: 10px;
+    transition: width 0.3s ease;
+}
+
+.smartkanban-progress-meta {
+    margin-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    color: #98a2b3;
+    font-size: 10px;
+    line-height: 15px;
+}
+
+
+/* =========================================================
+   DELIVERY RISK
+   ========================================================= */
+
+.smartkanban-risk-status {
+    margin-top: 27px;
+    padding: 13px 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    background: #f8fafc;
+    border: 1px solid #eaecf0;
+    border-radius: 8px;
+}
+
+.smartkanban-risk-dot {
+    width: 8px;
+    height: 8px;
+    margin-top: 4px;
+    flex-shrink: 0;
+    background: #12b76a;
+    border-radius: 50%;
+}
+
+.smartkanban-risk-status strong {
+    display: block;
+    margin-bottom: 3px;
+    color: #344054;
+    font-size: 11px;
+    line-height: 16px;
+    font-weight: 700;
+}
+
+.smartkanban-risk-status span {
+    display: block;
+    color: #667085;
+    font-size: 10px;
+    line-height: 16px;
+}
+
+
+/* =========================================================
+   WORKFLOW SUMMARY
+   ========================================================= */
+
+.smartkanban-workflow-panel {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 19px 20px 8px;
+    box-sizing: border-box;
+    background: #ffffff;
+    border: 1px solid #e4e7ec;
+    border-radius: 10px;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.03);
+}
+
+.smartkanban-workflow-list {
+    margin-top: 13px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 28px;
+}
+
+.smartkanban-workflow-item {
+    min-height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid #f0f2f5;
+}
+
+.smartkanban-workflow-name {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.smartkanban-workflow-dot {
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
+    background: #98a2b3;
+    border-radius: 50%;
+}
+
+.smartkanban-workflow-name span:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: #475467;
+    font-size: 11px;
+    line-height: 16px;
+    font-weight: 500;
+}
+
+.smartkanban-workflow-item strong {
+    flex-shrink: 0;
+    color: #344054;
+    font-size: 12px;
+    line-height: 18px;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   OVERVIEW SCROLLBAR
+   ========================================================= */
+
+.smartkanban-overview::-webkit-scrollbar {
+    width: 7px;
+}
+
+.smartkanban-overview::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.smartkanban-overview::-webkit-scrollbar-thumb {
+    background: #d1d5db;
+    border-radius: 10px;
+}
+
+.smartkanban-overview::-webkit-scrollbar-thumb:hover {
+    background: #b8bec8;
+}
+
+
+/* =========================================================
+   RESPONSIVE — 1100px
+   ========================================================= */
+
+@media screen and (max-width: 1100px) {
+
+    .card-list-container {
+        gap: 12px;
+        padding: 16px 16px 22px;
+    }
+
+    .smartkanban-overview {
+        padding: 22px 20px 30px;
+    }
+
+    .smartkanban-overview-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE — 900px
+   ========================================================= */
+
+@media screen and (max-width: 900px) {
+
+    .smartkanban-overview-panels {
+        grid-template-columns: 1fr;
+    }
+
+    .smartkanban-workflow-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE — 800px
+   ========================================================= */
+
+@media screen and (max-width: 800px) {
+
+    .smartkanban-board-strip {
+        padding: 0 14px;
+    }
+
+    .smartkanban-project-label {
+        display: none;
+    }
+
+    .smartkanban-project-name {
+        font-size: 12px;
+    }
+
+    .smartkanban-tab {
+        padding: 0 9px;
+    }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE — 700px
+   ========================================================= */
+
+@media screen and (max-width: 700px) {
+
+    .smartkanban-toolbar {
+        padding: 7px 12px;
+    }
+
+    .smartkanban-toolbar-muted {
+        display: none;
+    }
+
+    .smartkanban-stat {
+        min-width: auto;
+        padding: 3px 7px;
+    }
+
+    .smartkanban-stat-label {
+        display: none;
+    }
+
+    .card-list-container {
+        gap: 10px;
+        padding: 12px;
+    }
+
+    .smartkanban-overview {
+        padding: 18px 12px 25px;
+    }
+
+    .smartkanban-overview-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .smartkanban-overview-card {
+        min-height: 105px;
+        padding: 14px;
+    }
+
+    .smartkanban-overview-card strong {
+        font-size: 22px;
+        line-height: 27px;
+    }
+
+    .smartkanban-overview-panel {
+        padding: 16px;
+    }
+
+    .smartkanban-workflow-panel {
+        padding: 16px 16px 7px;
+    }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE — 600px
+   ========================================================= */
+
+@media screen and (max-width: 600px) {
+
+    .smartkanban-board-info {
+        display: none;
+    }
+
+    .smartkanban-board-strip {
+        justify-content: flex-start;
+        overflow-x: auto;
+    }
+
+    .smartkanban-overview-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .smartkanban-workflow-list {
+        grid-template-columns: 1fr;
+    }
+
+}
